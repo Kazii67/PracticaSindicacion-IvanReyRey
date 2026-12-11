@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+  <channel>
+    <title>Blog DAW - Lenguajes de Marcas</title>
+    <link>https://tu-usuario.ejemplo-hosting.com/</link>
+    <description>Canal RSS con novedades de desarrollo web y lenguajes de marcas en 1.o DAW.</description>
+    <item>
+      <title>Fundamentos de HTML5 y estructura semantica en la web</title>
+      <link>https://developer.mozilla.org/es/docs/Web/HTML</link>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 +0100</pubDate>
+      <description>Guia introductoria sobre etiquetas semanticas y organizacion de documentos HTML.</description>
+      <guid>https://developer.mozilla.org/es/docs/Web/HTML</guid>
+    </item>
+    <item>
+      <title>Introduccion a XML y sindicacion de contenidos RSS</title>
+      <link>https://developer.mozilla.org/es/docs/Glossary/RSS</link>
+      <pubDate>Wed, 02 Dec 2026 13:00:00 +0100</pubDate>
+      <description>Como funcionan los canales RSS para distribuir noticias y actualizaciones de forma automatica.</description>
+      <guid>https://developer.mozilla.org/es/docs/Glossary/RSS</guid>
+    </item>
+  </channel>
+</rss>

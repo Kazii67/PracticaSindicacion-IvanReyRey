@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog DAW - Sindicacion RSS</title>
+  <link rel="alternate" type="application/rss+xml" title="Blog DAW - Canal RSS" href="https://tu-usuario.ejemplo-hosting.com/feed.xml" />
+  <style>
+    body {
+    font-family: Arial, sans-serif; 
+    max-width: 800px; 
+    margin: 2rem auto; 
+    padding: 0 1rem; 
+    line-height: 1.5;
+    }
+
+    .rss-btn { 
+    display: inline-flex; 
+    align-items: center; 
+    gap: 0.5rem; 
+    padding: 0.5rem 0.9rem; 
+    background: #ee802f; 
+    color: #fff; 
+    text-decoration: none; 
+    border-radius: 4px; 
+    font-weight: bold; 
+    
+    }
+    .noticia { 
+    border: 1px solid #ddd; 
+    border-radius: 6px; 
+    padding: 1rem; 
+    margin-top: 1rem; 
+    }
+    
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Blog de Lenguajes de Marcas (1.o DAW)</h1>
+    <p>RSS (Really Simple Syndication) es un formato basado en XML que permite distribuir titulares, resumenes y enlaces de un sitio web de forma estructurada. Suscribirte compensa porque te permite recibir las novedades de varias webs en un solo agregador sin tener que visitar cada pagina manualmente.</p>
+    <a class="rss-btn" href="feed.xml" title="Suscribirse al canal RSS">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <circle cx="6.18" cy="17.82" r="2.18" />
+        <path d="M4 4.44v2.83c7.03 0 12.73 5.7 12.73 12.73h2.83c0-8.59-6.97-15.56-15.56-15.56zm0 5.66v2.83c3.9 0 7.07 3.17 7.07 7.07h2.83c0-5.47-4.43-9.9-9.9-9.9z" />
+      </svg>
+      Suscribirse por RSS
+    </a>
+  </header>
+
+  <main>
+    <h2>Ultimas noticias del canal</h2>
+    <div id="contenedor-noticias">Cargando noticias desde feed.xml...</div>
+  </main>
+
+  <script>
+    fetch('feed.xml')
+      .then((respuesta) => {
+        if (!respuesta.ok) throw new Error('No se pudo cargar feed.xml');
+        return respuesta.text();
+      })
+      .then((xmlTexto) => {
+        const parser = new DOMParser();
+        const xmlDoc = parser.parseFromString(xmlTexto, 'application/xml');
+        const items = xmlDoc.querySelectorAll('item');
+        const contenedor = document.getElementById('contenedor-noticias');
+
+        if (!items.length) {
+          contenedor.innerHTML = '<p>No hay noticias disponibles en el feed.</p>';
+          return;
+        }
+
+        contenedor.innerHTML = '';
+        items.forEach((item) => {
+          const titulo = item.querySelector('title')?.textContent || 'Sin titulo';
+          const enlace = item.querySelector('link')?.textContent || '#';
+          const fecha = item.querySelector('pubDate')?.textContent || '';
+          const descripcion = item.querySelector('description')?.textContent || '';
+
+          const articulo = document.createElement('article');
+          articulo.className = 'noticia';
+          articulo.innerHTML = `
+            <h3><a href="${enlace}" target="_blank" rel="noopener noreferrer">${titulo}</a></h3>
+            <p><small>${fecha}</small></p>
+            <p>${descripcion}</p>
+          `;
+          contenedor.appendChild(articulo);
+        });
+      })
+      .catch((error) => {
+        document.getElementById('contenedor-noticias').innerHTML =
+          `<p>Error al mostrar el feed: ${error.message}</p>`;
+      });
+  </script>
+</body>
+</html>
